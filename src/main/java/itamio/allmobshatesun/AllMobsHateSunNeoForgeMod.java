@@ -17,8 +17,8 @@ public class AllMobsHateSunNeoForgeMod {
     private void onEntityTick(EntityTickEvent.Post event) {
         if (!(event.getEntity() instanceof Monster monster)) return;
         if (monster.level().isClientSide()) return;
-        if (!monster.level().isDay()) return;
-        if (monster.isInWaterRainOrBubble() || monster.isInPowderSnow) return;
+        if (!monster.level().isBrightOutside()) return;
+        if (monster.isInWaterOrRain() || monster.isInPowderSnow || monster.wasInPowderSnow) return;
         if (monster.isOnFire()) return;
         var pos = monster.blockPosition();
         if (monster.level().canSeeSky(pos)) {
